@@ -32,14 +32,14 @@ public class LiveLockDemo {
 
                     if (otherLock.tryLock()) {
                         try {
-                            System.out.printf("%s завершил раюоту%n", threadName);
+                            System.out.printf("%s завершил работу%n", threadName);
                             return;
                         } finally {
                             otherLock.unlock();
                         }
                     }
 
-                    System.out.printf("%s не смог захватить вторую блокировку. Попроюуйте снова%n", threadName);
+                    System.out.printf("%s не смог захватить вторую блокировку. Попробуйте снова%n", threadName);
 
                     barrier.await();
                 } finally {

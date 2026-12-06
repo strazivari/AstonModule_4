@@ -30,16 +30,16 @@ public class DeadLockDemo {
 
         try {
             synchronized (firstLock) {
-                System.out.printf("%s захватил юлокировку %s%n", threadName, firstName);
+                System.out.printf("%s захватил блокировку %s%n", threadName, firstName);
 
                 bothLocksHeld.countDown();
 
                 bothLocksHeld.await();
 
-                System.out.printf("%s ждет юлокировку %n", threadName, secondName);
+                System.out.printf("%s ждет блокировку %n", threadName, secondName);
 
                 synchronized (secondLock) {
-                    System.out.printf("%s захватил оюе юлокировки%n", threadName);
+                    System.out.printf("%s захватил обе блокировки%n", threadName);
                 }
             }
         } catch (InterruptedException e) {
